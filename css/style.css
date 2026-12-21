@@ -1,0 +1,1056 @@
+/* ==========================================================
+   John Paulo Moral — Portfolio
+   Theme: change the colours below to restyle the whole site.
+   ========================================================== */
+
+:root {
+  --accent: #8B5CF6;                    /* main purple: buttons, numbers, highlights */
+  --acs: #A78BFA;                       /* lighter purple for small text */
+  --on-accent: #FFFFFF;                 /* text on purple buttons */
+  --glow: rgba(139, 92, 246, 0.5);      /* glow behind the photo */
+  --glow-soft: rgba(139, 92, 246, 0.14);
+  --gl: rgba(139, 92, 246, 0.6);        /* button hover glow */
+  --rg: rgba(139, 92, 246, 0.4);        /* neon outline of MORAL */
+  --tint: rgba(139, 92, 246, 0.14);
+  --beam: rgba(139, 92, 246, 0.5);      /* spotlight beam */
+  --glw: rgba(139, 92, 246, 0.55);      /* neon glow */
+  --hl: rgba(139, 92, 246, 0.3);        /* grid spotlight that follows the mouse */
+  --ez: cubic-bezier(.16, 1, .3, 1);    /* easing used by most animations */
+}
+
+/* Elements switched off by the slider and the project filter */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- Page styles, animations and effects ---------- */
+
+body {
+  margin: 0;
+  background: #0B0A10
+}
+
+a {
+  color: #A78BFA
+}
+
+a:hover {
+  color: #C4B5FD
+}
+
+.nl {
+  color: #D4D4D8;
+  text-decoration: none;
+  transition: color .2s
+}
+
+.nl:hover {
+  color: #FFFFFF
+}
+
+.ul {
+  position: relative
+}
+
+.ul::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--acs);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .45s var(--ez)
+}
+
+.ul:hover::after {
+  transform: scaleX(1);
+  transform-origin: left
+}
+
+.btn {
+  transition: transform .3s var(--ez), box-shadow .35s, filter .3s
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1)
+}
+
+.pri:hover {
+  box-shadow: 0 14px 34px -10px var(--gl)
+}
+
+.ghost:hover {
+  background: rgba(255, 255, 255, .06) !important
+}
+
+.arr {
+  display: inline-block;
+  transition: transform .35s var(--ez)
+}
+
+.btn:hover .arr,
+.lk:hover .arr {
+  transform: translateX(5px)
+}
+
+.btn:hover .arrd {
+  transform: translateY(3px)
+}
+
+.lift {
+  transition: transform .45s var(--ez), border-color .35s, box-shadow .45s
+}
+
+.lift:hover,
+.lift:focus-visible {
+  transform: translateY(-6px);
+  border-color: #3A3450 !important;
+  box-shadow: 0 26px 50px -26px var(--gl)
+}
+
+.zoom {
+  transition: transform .8s var(--ez)
+}
+
+.lift:hover .zoom {
+  transform: scale(1.06)
+}
+
+.peek {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .35s, transform .45s var(--ez)
+}
+
+.lift:hover .peek,
+.lift:focus-visible .peek {
+  opacity: 1;
+  transform: none
+}
+
+.ic {
+  transition: transform .5s var(--ez)
+}
+
+.lift:hover .ic {
+  transform: translateY(-4px) rotate(-8deg)
+}
+
+.arrowbtn {
+  transition: transform .3s var(--ez), border-color .3s, background .3s
+}
+
+.arrowbtn:hover {
+  transform: scale(1.08);
+  border-color: #A78BFA !important;
+  background: rgba(139, 92, 246, .14) !important
+}
+
+.gridbg {
+  background-image: linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(ellipse at 72% 42%, #000 15%, transparent 70%);
+  mask-image: radial-gradient(ellipse at 72% 42%, #000 15%, transparent 70%)
+}
+
+.fade {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 15%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 15%, #000 82%, transparent 100%)
+}
+
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(28px)
+  }
+}
+
+@keyframes dn {
+  from {
+    opacity: 0;
+    transform: translateY(-16px)
+  }
+}
+
+@keyframes ln {
+  from {
+    transform: translateY(112%)
+  }
+}
+
+@keyframes gr {
+  from {
+    transform: scaleX(0)
+  }
+}
+
+@keyframes dr {
+  from {
+    stroke-dashoffset: 1
+  }
+}
+
+@keyframes fd {
+  from {
+    opacity: 0
+  }
+}
+
+@keyframes fig {
+  from {
+    opacity: 0;
+    transform: translateY(70px) scale(.96);
+    filter: blur(10px)
+  }
+}
+
+@keyframes wp {
+  from {
+    clip-path: inset(0 100% 0 0)
+  }
+}
+
+@keyframes pp {
+  from {
+    opacity: 0;
+    transform: scale(.3) rotate(-140deg)
+  }
+}
+
+@keyframes br {
+  to {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: .7
+  }
+}
+
+@keyframes fl {
+  50% {
+    transform: translateY(-10px)
+  }
+}
+
+@keyframes ty {
+  from {
+    clip-path: inset(-30% 100% -30% 0)
+  }
+}
+
+@keyframes sl {
+  from {
+    opacity: 0;
+    transform: translateX(30px)
+  }
+}
+
+@keyframes nm {
+  from {
+    opacity: 0;
+    transform: translateY(45%)
+  }
+}
+
+@keyframes pg {
+  from {
+    transform: scaleX(0)
+  }
+}
+
+@keyframes pu {
+  50% {
+    opacity: .25
+  }
+}
+
+@keyframes spk {
+  from {
+    transform: scaleX(0)
+  }
+
+  to {
+    transform: scaleX(1)
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg)
+  }
+}
+
+@keyframes marq {
+  to {
+    transform: translateX(-50%)
+  }
+}
+
+@keyframes marqr {
+  from {
+    transform: translateX(-50%)
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0
+  }
+}
+
+@keyframes pxa {
+  to {
+    transform: translateY(140px)
+  }
+}
+
+@keyframes pxb {
+  to {
+    transform: translateX(-160px)
+  }
+}
+
+.up {
+  animation: up .9s var(--ez) both
+}
+
+.dn {
+  animation: dn .8s var(--ez) both
+}
+
+.ln {
+  animation: ln 1.05s var(--ez) both
+}
+
+.gr {
+  transform-origin: left;
+  animation: gr .8s var(--ez) both
+}
+
+.dr {
+  stroke-dasharray: 1;
+  animation: dr .8s var(--ez) both
+}
+
+.fd {
+  animation: fd .45s ease both
+}
+
+.fig {
+  animation: fig 1.4s var(--ez) .35s both
+}
+
+.wp {
+  animation: wp 1.6s var(--ez) .55s both
+}
+
+.pp {
+  animation: pp 1.1s var(--ez) 1s both
+}
+
+.br {
+  animation: fd 1.6s ease both, br 6s ease-in-out 1.6s infinite alternate
+}
+
+.term {
+  animation: up .9s var(--ez) 1.25s both, fl 7s ease-in-out 2.4s infinite
+}
+
+.ty {
+  display: inline-block;
+  white-space: nowrap;
+  vertical-align: bottom;
+  clip-path: inset(-30% 0 -30% 0);
+  animation: ty .6s steps(14, jump-start) both
+}
+
+.sl {
+  animation: sl .8s var(--ez) both
+}
+
+.nm {
+  animation: nm .7s var(--ez) both
+}
+
+.pg {
+  transform-origin: left;
+  animation: pg 6.5s linear both
+}
+
+.feat:hover .pg {
+  animation-play-state: paused
+}
+
+.pu {
+  animation: pu 1.4s ease-in-out infinite
+}
+
+.spin {
+  animation: spin 24s linear infinite
+}
+
+.spinslow {
+  animation: spin 50s linear infinite
+}
+
+.marq {
+  animation: marq 42s linear infinite
+}
+
+.marqr {
+  animation: marqr 50s linear infinite
+}
+
+.mq:hover .marq,
+.mq:hover .marqr {
+  animation-play-state: paused
+}
+
+.blink {
+  animation: blink 1.1s steps(1) infinite
+}
+
+.sp {
+  transform: scaleX(0);
+  transform-origin: left
+}
+
+@supports (animation-timeline: view()) {
+
+  .rv,
+  .rv2,
+  .rv3,
+  .rv4 {
+    animation: up linear both;
+    animation-timeline: view()
+  }
+
+  .rv {
+    animation-range: entry 0% entry 75%
+  }
+
+  .rv2 {
+    animation-range: entry 8% entry 85%
+  }
+
+  .rv3 {
+    animation-range: entry 16% entry 95%
+  }
+
+  .rv4 {
+    animation-range: entry 24% cover 30%
+  }
+
+  .rvl {
+    animation: ln linear both;
+    animation-timeline: view();
+    animation-range: entry 10% entry 90%
+  }
+
+  .rvg {
+    transform-origin: left;
+    animation: gr linear both;
+    animation-timeline: view();
+    animation-range: entry 30% cover 45%
+  }
+
+  .sp {
+    animation: spk linear both;
+    animation-timeline: scroll(root)
+  }
+
+  .px {
+    animation: pxa linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 900px
+  }
+
+  .px2 {
+    animation: pxb linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 900px
+  }
+}
+
+.hero {
+  --mx: 0;
+  --my: 0;
+  --cx: -999px;
+  --cy: -999px
+}
+
+.mp {
+  transition: transform 1s var(--ez);
+  will-change: transform
+}
+
+.stage {
+  transform: perspective(1400px) rotateY(calc(var(--mx) * 4deg)) rotateX(calc(var(--my) * -3deg));
+  transition: transform 1.1s var(--ez)
+}
+
+.gridhl {
+  background-image: linear-gradient(var(--hl) 1px, transparent 1px), linear-gradient(90deg, var(--hl) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(260px circle at var(--cx) var(--cy), #000, transparent 72%);
+  mask-image: radial-gradient(260px circle at var(--cx) var(--cy), #000, transparent 72%)
+}
+
+@property --p {
+  syntax: '<integer>';
+  inherits: false;
+  initial-value: 100
+}
+
+@keyframes scan {
+  from {
+    clip-path: inset(100% 0 0 0)
+  }
+}
+
+@keyframes scl {
+  0% {
+    opacity: 1;
+    transform: translateY(0)
+  }
+
+  90% {
+    opacity: 1
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-700px)
+  }
+}
+
+@keyframes figl {
+  from {
+    filter: brightness(1.9) contrast(1.15)
+  }
+}
+
+@keyframes beamon {
+  0% {
+    opacity: 0
+  }
+
+  10% {
+    opacity: .6
+  }
+
+  13% {
+    opacity: .08
+  }
+
+  22% {
+    opacity: .5
+  }
+
+  25% {
+    opacity: .12
+  }
+
+  40% {
+    opacity: .55
+  }
+}
+
+@keyframes beamb {
+  to {
+    opacity: .2
+  }
+}
+
+@keyframes ign {
+
+  0%,
+  58% {
+    stroke: var(--acs)
+  }
+
+  61% {
+    stroke: rgba(0, 0, 0, 0)
+  }
+
+  64% {
+    stroke: var(--acs)
+  }
+
+  68% {
+    stroke: rgba(0, 0, 0, 0)
+  }
+
+  72% {
+    stroke: var(--acs)
+  }
+}
+
+@keyframes flr {
+
+  0%,
+  88%,
+  100% {
+    opacity: 1
+  }
+
+  89% {
+    opacity: .15
+  }
+
+  90.5% {
+    opacity: 1
+  }
+
+  92% {
+    opacity: .3
+  }
+
+  93% {
+    opacity: 1
+  }
+}
+
+@keyframes sw {
+  0% {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0
+  }
+
+  35%,
+  100% {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0
+  }
+}
+
+@keyframes dust {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0)
+  }
+
+  15% {
+    opacity: .9
+  }
+
+  80% {
+    opacity: .5
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), -440px)
+  }
+}
+
+@keyframes bdg {
+  from {
+    opacity: 0;
+    transform: scale(.4) rotate(-220deg)
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0)
+  }
+}
+
+@keyframes rip {
+  from {
+    opacity: .75;
+    transform: scale(1)
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2.2)
+  }
+}
+
+@keyframes wr {
+  from {
+    clip-path: inset(-30% 100% -30% 0)
+  }
+}
+
+@keyframes ndg {
+
+  0%,
+  70%,
+  100% {
+    transform: none
+  }
+
+  80% {
+    transform: translate(6px, 5px)
+  }
+
+  88% {
+    transform: translate(-1px, -1px)
+  }
+
+  94% {
+    transform: none
+  }
+}
+
+@keyframes win {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(.9)
+  }
+}
+
+@keyframes cnt {
+  from {
+    --p: 0
+  }
+}
+
+.scan {
+  clip-path: inset(0 0 0 0);
+  animation: scan 1.5s cubic-bezier(.65, 0, .35, 1) .7s both
+}
+
+.scl {
+  opacity: 0;
+  animation: scl 1.5s cubic-bezier(.65, 0, .35, 1) .7s both
+}
+
+.figl {
+  animation: figl 2.4s ease-out .7s both
+}
+
+.flt {
+  animation: fl 8s ease-in-out 2.6s infinite
+}
+
+.aur {
+  animation: fd 2s ease .3s both, spin 22s linear infinite
+}
+
+.beam {
+  animation: beamon 1.4s linear .15s both, beamb 6s ease-in-out 1.6s infinite alternate
+}
+
+.nd {
+  stroke-dasharray: 1;
+  animation: dr 1.3s cubic-bezier(.65, 0, .35, 1) both
+}
+
+.nd.flr {
+  animation: dr 1.3s cubic-bezier(.65, 0, .35, 1) both, flr 8s linear infinite
+}
+
+.ign {
+  animation: ign 3s linear .5s both
+}
+
+.sweep {
+  -webkit-mask-image: linear-gradient(100deg, transparent 42%, #000 50%, transparent 58%);
+  mask-image: linear-gradient(100deg, transparent 42%, #000 50%, transparent 58%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+  animation: sw 7s cubic-bezier(.45, 0, .2, 1) 3.6s infinite
+}
+
+.dust {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--acs);
+  box-shadow: 0 0 8px var(--acs);
+  opacity: 0;
+  animation: dust 9s linear infinite
+}
+
+.bdg {
+  animation: bdg 1.8s var(--ez) 1.5s both
+}
+
+.pop {
+  animation: pop .9s cubic-bezier(.34, 1.56, .64, 1) 2.1s both
+}
+
+.rip {
+  opacity: 0;
+  animation: rip 2.6s cubic-bezier(.2, .6, .3, 1) 3s infinite
+}
+
+.wr {
+  clip-path: inset(-30% 0 -30% 0);
+  animation: wr 1s cubic-bezier(.65, 0, .35, 1) 2.4s both
+}
+
+.ndg {
+  animation: ndg 4.5s ease-in-out 4.6s infinite
+}
+
+.win {
+  transform-origin: 0 100%;
+  animation: win .9s var(--ez) 2.1s both, fl 7s ease-in-out 8s infinite
+}
+
+.bar {
+  transform-origin: left;
+  animation: pg 1.6s steps(16, jump-start) both
+}
+
+.pct {
+  --p: 100;
+  counter-reset: p var(--p);
+  animation: cnt 1.6s steps(16, jump-start) both
+}
+
+.pct::after {
+  content: counter(p) "%"
+}
+
+.shot {
+  transition: object-position 1.4s var(--ez)
+}
+
+.pc:hover .shot,
+.pc:focus-within .shot {
+  object-position: 50% 100%;
+  transition-duration: var(--sd);
+  transition-timing-function: cubic-bezier(.45, 0, .55, 1)
+}
+
+.hint {
+  transition: opacity .3s
+}
+
+.pc:hover .hint {
+  opacity: 0
+}
+
+@keyframes whl {
+  0% {
+    transform: translateY(0);
+    opacity: 1
+  }
+
+  70% {
+    transform: translateY(3px);
+    opacity: 0
+  }
+
+  100% {
+    opacity: 0
+  }
+}
+
+.whl {
+  animation: whl 1.6s ease-in-out infinite
+}
+
+@media (min-width: 960px) and (min-height: 720px) {
+  .dcard {
+    position: sticky;
+    top: var(--st)
+  }
+}
+
+.dinner {
+  transform-origin: 50% 0;
+  transform: perspective(1600px) rotateX(calc(var(--d, 0) * 2deg)) scale(calc(1 - var(--d, 0) * .045));
+  transition: transform .12s linear
+}
+
+.dshade {
+  opacity: calc(var(--d, 0) * .38);
+  transition: opacity .12s linear
+}
+
+.tilt {
+  transform: perspective(1000px) rotateX(calc(var(--ty, 0) * -5deg)) rotateY(calc(var(--tx, 0) * 7deg)) translateY(var(--lift, 0px));
+  transition: transform .6s var(--ez)
+}
+
+.dcard:hover .tilt {
+  --lift: -8px
+}
+
+.tilt:hover .shot,
+.tilt:focus-visible .shot {
+  object-position: 50% 100%;
+  transition-duration: var(--sd);
+  transition-timing-function: cubic-bezier(.45, 0, .55, 1)
+}
+
+.tilt:hover .hint {
+  opacity: 0
+}
+
+.glare {
+  opacity: 0;
+  transition: opacity .4s;
+  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, .16), transparent 55%)
+}
+
+.tilt:hover .glare {
+  opacity: 1
+}
+
+.bub {
+  transform: translate(calc(var(--bx, 0px) - 50%), calc(var(--by, 0px) - 50%)) scale(0);
+  transition: transform .35s var(--ez)
+}
+
+.tilt:hover .bub {
+  transform: translate(calc(var(--bx, 0px) - 50%), calc(var(--by, 0px) - 50%)) scale(1)
+}
+
+.fan {
+  transition: transform .8s var(--ez)
+}
+
+.fanL {
+  transform: rotate(-5deg)
+}
+
+.fanR {
+  transform: rotate(6deg)
+}
+
+.dcard:hover .fanL {
+  transform: translate(-38px, -18px) rotate(-11deg)
+}
+
+.dcard:hover .fanR {
+  transform: translate(38px, -24px) rotate(11deg)
+}
+
+.pill {
+  transition: transform .55s var(--ez)
+}
+
+@keyframes enter {
+  from {
+    opacity: .25;
+    transform: perspective(1400px) rotateX(16deg) scale(.92)
+  }
+}
+
+@keyframes bx {
+  to {
+    transform: translateX(-38%)
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .enter {
+    transform-origin: 50% 100%;
+    animation: enter linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 65%
+  }
+
+  .bigx {
+    animation: bx linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .up,
+  .dn,
+  .ln,
+  .gr,
+  .dr,
+  .fd,
+  .fig,
+  .wp,
+  .pp,
+  .br,
+  .term,
+  .ty,
+  .sl,
+  .nm,
+  .pg,
+  .pu,
+  .spin,
+  .spinslow,
+  .marq,
+  .marqr,
+  .blink,
+  .rv,
+  .rv2,
+  .rv3,
+  .rv4,
+  .rvl,
+  .rvg,
+  .px,
+  .px2,
+  .scan,
+  .scl,
+  .figl,
+  .flt,
+  .aur,
+  .beam,
+  .nd,
+  .ign,
+  .sweep,
+  .dust,
+  .bdg,
+  .pop,
+  .rip,
+  .wr,
+  .ndg,
+  .win,
+  .bar,
+  .pct,
+  .whl,
+  .enter,
+  .bigx {
+    animation: none !important
+  }
+
+  .lift,
+  .zoom,
+  .btn,
+  .arr,
+  .ic,
+  .peek,
+  .arrowbtn,
+  .ul::after,
+  .mp,
+  .stage,
+  .shot,
+  .tilt,
+  .fan,
+  .glare,
+  .bub,
+  .dinner,
+  .dshade,
+  .pill {
+    transition: none
+  }
+
+  .pc:hover .shot,
+  .pc:focus-within .shot,
+  .tilt:hover .shot,
+  .tilt:focus-visible .shot {
+    object-position: 50% 0%
+  }
+}
