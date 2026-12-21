@@ -29,7 +29,6 @@ john-paulo-moral-portfolio/
 
 Search `index.html` (Ctrl+F) for these and replace them:
 
-- `github.com/[USERNAME]` — your GitHub profile
 - **Download CV** button — currently links to `#contact`; point it to your CV file (for example put `cv.pdf` in `assets/` and use `href="assets/cv.pdf" download`)
 - The tool list in the scrolling strip (HTML, CSS, JavaScript, SQL…) — change it to the tools you actually use
 
