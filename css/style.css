@@ -555,19 +555,30 @@ a:hover {
   transform: translateX(calc(var(--s) * var(--k) * 80px))
 }
 
-/* The spotlight opens up, the note lifts off and the badge rolls away */
+/* The spotlight opens up, the note fades and the badge ring rolls */
 .beam {
   transform-origin: 50% 0;
   scale: calc(1 + var(--s) * .7) 1
 }
 
 .note {
-  translate: calc(var(--s) * var(--k) * -70px) calc(var(--s) * var(--k) * -60px);
-  opacity: calc(1 - var(--s) * 2)
+  translate: 0 calc(var(--s) * var(--k) * 125px);   /* keeps pace with the head */
+  opacity: calc(1 - var(--s) * 3)
+}
+
+/* "that's me!" is placed from the photo's bottom centre (the photo is 700px
+   tall), so the arrow tip stays on the head at every screen size */
+.note-in {
+  position: absolute;
+  left: calc(50% - 255px);
+  top: calc(100% - 683px)
 }
 
 .badge {
-  translate: 0 calc(var(--s) * var(--k) * 130px);
+  translate: 0 calc(var(--s) * var(--k) * 130px)
+}
+
+.badge .bdg {
   rotate: calc(var(--s) * 200deg)
 }
 
@@ -882,7 +893,7 @@ a:hover {
 }
 
 .wr {
-  clip-path: inset(-30% 0 -30% 0);
+  clip-path: inset(-30% -12% -30% 0);
   animation: wr 1s cubic-bezier(.65, 0, .35, 1) 2.4s both
 }
 
@@ -1137,5 +1148,298 @@ a:hover {
   .tilt:hover .shot,
   .tilt:focus-visible .shot {
     object-position: 50% 0%
+  }
+}
+
+/* ---------- Phones ----------
+   Most layout values are written inline in index.html, so the phone
+   versions here need !important to win. */
+
+/* Hero is stacked: a shorter arrow that fits beside the head */
+@media (max-width: 1059px) {
+  .note-in {
+    left: calc(50% - 150px)
+  }
+
+  .note-in .wr {
+    font-size: 26px !important
+  }
+
+  .note-in .ndg {
+    width: 112px;
+    height: 75px;
+    margin: 13px -29px 0 0 !important
+  }
+}
+
+@media (max-width: 640px) {
+
+  /* Header: logo and button on one row, menu on the next */
+  .site-head {
+    padding: 16px 20px 0 !important;
+    gap: 8px 12px !important
+  }
+
+  .site-head .btn {
+    order: 1;
+    min-height: 40px !important;
+    padding: 0 14px !important;
+    gap: 8px !important;
+    font-size: 11px !important;
+    letter-spacing: .06em !important
+  }
+
+  .site-head nav {
+    order: 2;
+    flex: 1 0 100%;
+    flex-wrap: nowrap !important;
+    justify-content: space-between;
+    gap: 6px !important;
+    font-size: clamp(9.5px, 2.9vw, 12.5px) !important;
+    letter-spacing: .08em !important
+  }
+
+  .site-head nav a {
+    padding: 14px 0 !important
+  }
+
+  .site-head nav a[href="#top"] {
+    display: none
+  }
+
+  /* Hero */
+  .hero-row {
+    gap: 16px !important
+  }
+
+  .hero-copy {
+    flex-basis: 100% !important;
+    padding-top: 28px !important;
+    gap: 22px !important
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(60px, 20vw, 112px) !important
+  }
+
+  .hero-copy p {
+    font-size: 16px !important
+  }
+
+  .eyebrow {
+    gap: 10px !important;
+    font-size: clamp(9.5px, 2.8vw, 12.5px) !important;
+    letter-spacing: .08em !important;
+    white-space: nowrap
+  }
+
+  .eyebrow .gr {
+    width: 24px !important
+  }
+
+  .hero-btns {
+    gap: 10px !important
+  }
+
+  .hero-btns .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0 12px !important;
+    gap: 8px !important;
+    font-size: 12px !important;
+    letter-spacing: .06em !important;
+    white-space: nowrap
+  }
+
+  .stats {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 6px !important;
+    padding-top: 20px !important
+  }
+
+  .stats > div {
+    padding: 0 6px 0 12px !important
+  }
+
+  .stats > div:first-child {
+    padding-left: 0 !important
+  }
+
+  .stats > div > div:first-child {
+    font-size: 34px !important
+  }
+
+  .stats > div > div:last-child {
+    font-size: 11.5px !important
+  }
+
+  .stage {
+    flex-basis: 100% !important
+  }
+
+  /* MORAL shrinks to fit, so all five letters are visible */
+  .px2 svg {
+    left: 0 !important;
+    top: 165px !important;
+    width: 100% !important;
+    height: auto !important;
+    margin-left: 0 !important
+  }
+
+  .badge {
+    top: 8px !important;
+    scale: .8;
+    transform-origin: 100% 0
+  }
+
+  /* Featured slider */
+  #work {
+    margin-top: 0 !important
+  }
+
+  .feat {
+    gap: 22px !important;
+    padding: 16px !important
+  }
+
+  .feat > div {
+    flex-basis: 100% !important
+  }
+
+  .feat-art {
+    padding: 16px 16px 0 !important
+  }
+
+  .pager {
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 12px !important;
+    padding: 14px 0 0 !important;
+    border-top: 1px solid #221F2C
+  }
+
+  .pager > div:first-child {
+    zoom: .7
+  }
+
+  .pager > div:last-child {
+    flex: 1 0 100%;
+    justify-content: center
+  }
+
+  /* Same gap between all sections */
+  #projects,
+  #services,
+  .about-row,
+  #contact {
+    margin-top: 72px !important
+  }
+
+  /* Projects */
+  .proj-head {
+    margin-bottom: 24px !important
+  }
+
+  .filters {
+    width: 100%;
+    box-sizing: border-box
+  }
+
+  .filters button {
+    flex: 1 1 0;
+    width: auto !important;
+    min-width: 0;
+    font-size: 11.5px !important;
+    letter-spacing: .06em !important
+  }
+
+  .filters .pill {
+    width: calc((100% - 18px) / 3) !important
+  }
+
+  .dcard {
+    margin-bottom: 24px !important
+  }
+
+  .card-art {
+    padding: 40px 24px 0 !important
+  }
+
+  .card-text {
+    padding: 24px 20px 20px !important;
+    gap: 14px !important;
+    border-left: 0 !important
+  }
+
+  .card-text > div:first-child > span:last-child {
+    font-size: 10.5px !important;
+    letter-spacing: .08em !important
+  }
+
+  .desk-thumb {
+    flex: 1 1 100% !important;
+    height: 150px !important
+  }
+
+  /* Services */
+  .svc {
+    gap: 18px !important;
+    padding: 22px 20px !important
+  }
+
+  /* About and journey */
+  .about-row {
+    gap: 56px !important
+  }
+
+  .about-row > div {
+    flex-basis: 100% !important
+  }
+
+  .about-row .v-line {
+    display: none
+  }
+
+  .portrait {
+    box-sizing: border-box;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
+    object-position: 50% 30% !important
+  }
+
+  /* Contact */
+  .contact-row {
+    gap: 28px !important;
+    padding: 48px 20px !important
+  }
+
+  .contact-row > div,
+  .contact-row > ul {
+    flex: 1 0 100% !important
+  }
+
+  .contact-row > ul {
+    padding-left: 0 !important;
+    border-left: 0 !important
+  }
+
+  .contact-row .btn {
+    align-self: stretch;
+    justify-content: center
+  }
+}
+
+/* Very small phones */
+@media (max-width: 350px) {
+  .site-head .btn .arr,
+  .hero-btns .btn .arr {
+    display: none
+  }
+
+  .hero-btns .btn {
+    padding: 0 8px !important
   }
 }

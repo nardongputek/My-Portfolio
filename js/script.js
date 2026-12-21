@@ -76,8 +76,8 @@
     if (!stage) return;
     var top = 0;
     for (var el = stage; el; el = el.offsetParent) top += el.offsetTop;
-    // On phones the photo sits lower down, so wait until it is well in view.
-    stageStart = Math.max(0, top - window.innerHeight * 0.35);
+    // On phones the photo sits lower down, so wait until it fills the screen.
+    stageStart = Math.max(0, top - window.innerHeight * 0.12);
     stageEnd = Math.max(stageStart + 1, top + stage.offsetHeight);
     wakeStage();
   }
@@ -177,7 +177,9 @@
     });
 
     if (filterPill) {
-      filterPill.style.transform = 'translateX(' + Math.max(0, filterOrder.indexOf(key)) * 112 + 'px)';
+      // One step is the pill's own width plus the 4px gap, so it fits any screen.
+      var step = Math.max(0, filterOrder.indexOf(key));
+      filterPill.style.transform = 'translateX(calc(' + step * 100 + '% + ' + step * 4 + 'px))';
     }
 
     var visible = cards.filter(function (card) {
