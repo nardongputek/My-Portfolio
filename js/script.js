@@ -1,6 +1,6 @@
 /* ==========================================================
    John Paulo Moral — Portfolio interactions
-   1. Hero: 3D mouse parallax + grid spotlight
+   1. Hero: 3D mouse parallax + grid spotlight, photo scroll effects
    2. Featured slider: arrows, dots, autoplay
    3. Project filter: All / Systems / Websites
    4. Project deck: cards stack and shrink as you scroll
@@ -17,6 +17,7 @@
   function onMotionChange(event) {
     reduceMotion = event.matches;
     scheduleDeck();
+    wakeStage();
   }
   if (motionQuery.addEventListener) {
     motionQuery.addEventListener('change', onMotionChange);
@@ -52,6 +53,66 @@
       hero.style.setProperty('--cy', '-999px');
     });
   }
+
+  /* ---------- 1b. Hero photo: scroll effects ---------- */
+  // Turns the scroll position into --s (0 to 1) and the scroll speed into --sv
+  // (-1 to 1). Both ease towards their target, so the photo glides after the page.
+  // The movement itself is in style.css under "Hero photo: scroll effects".
+
+  var stage = document.querySelector('.stage');
+  var stageFrame = 0;
+  var stageTime = 0;
+  var stageStart = 0;
+  var stageEnd = 1;
+  var stageNow = 0;
+  var stageSpeed = 0;
+  var lastScroll = window.scrollY;
+
+  function clamp(value, min, max) {
+    return Math.max(min, Math.min(max, value));
+  }
+
+  function measureStage() {
+    if (!stage) return;
+    var top = 0;
+    for (var el = stage; el; el = el.offsetParent) top += el.offsetTop;
+    // On phones the photo sits lower down, so wait until it is well in view.
+    stageStart = Math.max(0, top - window.innerHeight * 0.35);
+    stageEnd = Math.max(stageStart + 1, top + stage.offsetHeight);
+    wakeStage();
+  }
+
+  function updateStage(time) {
+    stageFrame = 0;
+    var dt = stageTime ? clamp(time - stageTime, 1, 50) : 16;
+    var scroll = window.scrollY;
+    var target = reduceMotion ? 0 : clamp((scroll - stageStart) / (stageEnd - stageStart), 0, 1);
+    var speedTarget = reduceMotion ? 0 : clamp((scroll - lastScroll) / dt / 2.5, -1, 1);
+    lastScroll = scroll;
+
+    stageNow += (target - stageNow) * (1 - Math.exp(-dt / 110));
+    stageSpeed += (speedTarget - stageSpeed) * (1 - Math.exp(-dt / 140));
+
+    var settled = Math.abs(target - stageNow) < 0.0005 && Math.abs(stageSpeed) < 0.002 && !speedTarget;
+    if (settled || reduceMotion) {
+      stageNow = target;
+      stageSpeed = 0;
+    }
+    stage.style.setProperty('--s', stageNow.toFixed(4));
+    stage.style.setProperty('--sv', stageSpeed.toFixed(3));
+
+    stageTime = settled || reduceMotion ? 0 : time;
+    if (stageTime) stageFrame = requestAnimationFrame(updateStage);
+  }
+
+  function wakeStage() {
+    if (stage && !stageFrame) stageFrame = requestAnimationFrame(updateStage);
+  }
+
+  window.addEventListener('scroll', wakeStage, { passive: true });
+  window.addEventListener('resize', measureStage);
+  window.addEventListener('load', measureStage);
+  measureStage();
 
   /* ---------- 2. Featured slider ---------- */
 

@@ -310,18 +310,6 @@ a:hover {
   }
 }
 
-@keyframes pxa {
-  to {
-    transform: translateY(140px)
-  }
-}
-
-@keyframes pxb {
-  to {
-    transform: translateX(-160px)
-  }
-}
-
 .up {
   animation: up .9s var(--ez) both
 }
@@ -470,18 +458,117 @@ a:hover {
     animation: spk linear both;
     animation-timeline: scroll(root)
   }
+}
 
-  .px {
-    animation: pxa linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0 900px
-  }
+/* ---------- Hero photo: scroll effects ----------
+   script.js sets two values on .stage while you scroll:
+     --s   0 at the top of the page, 1 when the hero has scrolled away
+     --sv  scroll speed, from -1 (fast up) to 1 (fast down), 0 when still
+   --k is the overall strength: lower it for a calmer effect. */
 
-  .px2 {
-    animation: pxb linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0 900px
+.stage {
+  --s: 0;
+  --sv: 0;
+  --k: 1
+}
+
+@media (max-width: 959px) {
+  .stage {
+    --k: .55
   }
+}
+
+/* The photo sinks slower than the page, zooms in and turns in 3D */
+.px {
+  position: relative;
+  will-change: transform;
+  transform-origin: 50% 60%;
+  transform:
+    perspective(1000px)
+    translate3d(0, calc(var(--s) * var(--k) * 170px), 0)
+    rotateY(calc(var(--s) * var(--k) * -24deg))
+    rotateZ(calc(var(--s) * var(--k) * 3deg))
+    skewY(calc(var(--sv) * var(--k) * 2.5deg))
+    scale(calc(1 + var(--s) * var(--k) * .2))
+}
+
+/* Purple ghost copies that slide out from behind the photo */
+.echo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  opacity: min(.6, var(--s) * 1.6);
+  will-change: transform, opacity;
+  filter: sepia(1) saturate(7) hue-rotate(215deg) brightness(1.15);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 15%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 15%, #000 82%, transparent 100%)
+}
+
+.echo-l {
+  transform: translate3d(calc(var(--s) * var(--k) * -120px), calc(var(--sv) * var(--k) * -34px), 0)
+}
+
+.echo-r {
+  transform: translate3d(calc(var(--s) * var(--k) * 120px), calc(var(--sv) * var(--k) * -58px), 0)
+}
+
+/* A band of light that travels over the photo, cut to its outline */
+.litbox {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen
+}
+
+.lit {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(165deg, transparent 42%, rgba(139, 92, 246, .75) 48%, rgba(221, 214, 254, .85) 50%, rgba(139, 92, 246, .75) 52%, transparent 58%) no-repeat;
+  background-size: 100% 300%;
+  background-position: 0 calc(100% - var(--s) * 100%);
+  -webkit-mask: url(../assets/images/hero.webp) center / contain no-repeat;
+  mask: url(../assets/images/hero.webp) center / contain no-repeat
+}
+
+/* MORAL rises, grows and its letters spread apart */
+.px2 {
+  transform: translate3d(0, calc(var(--s) * var(--k) * -50px), 0);
+  will-change: transform
+}
+
+.px2 use[href="#gM"] {
+  transform: translateX(calc(var(--s) * var(--k) * -80px))
+}
+
+.px2 use[href="#gO"] {
+  transform: translateX(calc(var(--s) * var(--k) * -40px))
+}
+
+.px2 use[href="#gA"] {
+  transform: translateX(calc(var(--s) * var(--k) * 40px))
+}
+
+.px2 use[href="#gL"] {
+  transform: translateX(calc(var(--s) * var(--k) * 80px))
+}
+
+/* The spotlight opens up, the note lifts off and the badge rolls away */
+.beam {
+  transform-origin: 50% 0;
+  scale: calc(1 + var(--s) * .7) 1
+}
+
+.note {
+  translate: calc(var(--s) * var(--k) * -70px) calc(var(--s) * var(--k) * -60px);
+  opacity: calc(1 - var(--s) * 2)
+}
+
+.badge {
+  translate: 0 calc(var(--s) * var(--k) * 130px);
+  rotate: calc(var(--s) * 200deg)
 }
 
 .hero {
@@ -1000,8 +1087,6 @@ a:hover {
   .rv4,
   .rvl,
   .rvg,
-  .px,
-  .px2,
   .scan,
   .scl,
   .figl,
